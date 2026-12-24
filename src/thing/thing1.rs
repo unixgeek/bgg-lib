@@ -122,6 +122,8 @@ pub(super) struct Statistics {
 #[derive(Deserialize)]
 pub(super) struct Ratings {
     pub(super) average: ElementWithFloatValueAttribute,
+    #[serde(rename = "averageweight")]
+    pub(super) weight: ElementWithFloatValueAttribute,
 }
 
 #[cfg(test)]
@@ -167,6 +169,7 @@ mod tests {
         assert_eq!(poll.results[2].results_by_category[2].vote_count, 33);
 
         assert_eq!(game.statistics.ratings.average.value, 8.43349);
+        assert_eq!(game.statistics.ratings.weight.value, 3.6513);
     }
 
     #[test]

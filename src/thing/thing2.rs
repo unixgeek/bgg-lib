@@ -20,6 +20,7 @@ pub struct Game {
     pub voter_count: u16,
     pub best_player_counts: Vec<u16>,
     pub rating: f64,
+    pub weight: f64,
 }
 
 impl TryFrom<Item> for Game {
@@ -94,6 +95,7 @@ impl TryFrom<Item> for Game {
             voter_count,
             best_player_counts,
             rating: item.statistics.ratings.average.value,
+            weight: item.statistics.ratings.weight.value,
         })
     }
 }
@@ -120,7 +122,8 @@ mod tests {
         assert_eq!(game.best_player_counts.len(), 2);
         assert_eq!(game.best_player_counts[0], 4);
         assert_eq!(game.best_player_counts[1], 6);
-        assert_eq!(game.rating, 8.43349)
+        assert_eq!(game.rating, 8.43349);
+        assert_eq!(game.weight, 3.6513);
     }
 
     #[test]
