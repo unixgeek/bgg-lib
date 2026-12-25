@@ -41,6 +41,7 @@ impl BggClient {
     /// Other apis:
     /// * <https://rpggeek.com>
     /// * <https://videogamegeek.com>
+    #[must_use]
     pub fn from_url(url: &str, api_token: &str) -> Self {
         let agent = Agent::config_builder()
             .http_status_as_error(false)
@@ -60,6 +61,7 @@ impl BggClient {
     }
 
     /// Creates a [`BggClient`].
+    #[must_use]
     pub fn new(api_token: &str) -> Self {
         Self::from_url("https://boardgamegeek.com", api_token)
     }
