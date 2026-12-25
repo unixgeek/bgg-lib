@@ -1,7 +1,7 @@
 //! Final representation of the response from the `/thing` endpoint.
 //!
-//! By using serde, [`Item`] in `thing1` is mostly a 1:1 representation of the XML, but that is
-//! awkward to use. This module maps [`Item`] to an easier to use structure: [Game]. The XML API
+//! By using serde, [Item] in `thing1` is mostly a 1:1 representation of the XML, but that is
+//! awkward to use. This module maps [Item] to an easier to use structure: [Game]. The XML API
 //! documentation states the result of the endpoint are "thing items", so maybe this should be
 //! called `Thing` or `Item`, but we only care about board games, so we use `Game`.
 use crate::error;
