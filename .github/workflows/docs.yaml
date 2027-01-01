@@ -18,13 +18,13 @@ jobs:
           rustup toolchain install --profile minimal -- 1.91.0
           rustup default 1.91.0
       - name: Set Up Rust Cache
-        uses: Swatinem/rust-cache@v2.9.2
+        uses: Swatinem/rust-cache@v2.9.3
       - name: Generate Docs
         run: |
           cargo doc --no-deps
           echo "<meta http-equiv=\"refresh\" content=\"0; url=bgg_lib\">" > target/doc/index.html
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5.0.0
+        uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: target/doc
   deploy:
